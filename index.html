@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,13 +39,19 @@ h1 {
     text-shadow: 0 0 20px pink;
 }
 
+/* Button row */
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
 button {
     padding: 12px 28px;
     font-size: 18px;
     border: none;
     border-radius: 30px;
     cursor: pointer;
-    margin: 15px;
 }
 
 #yesBtn {
@@ -57,9 +62,6 @@ button {
 #noBtn {
     background-color: black;
     color: white;
-    position: fixed; /* FIXED so it stays inside screen */
-    left: 60%;
-    top: 60%;
 }
 
 /* Shake animation */
@@ -81,7 +83,7 @@ button {
     display: none;
 }
 
-/* Bigger Floating hearts */
+/* Floating hearts */
 .heart {
     position: fixed;
     font-size: 45px;
@@ -103,8 +105,12 @@ iframe {
 
 <div class="container">
     <h1>Rupa will you be my Valentine? ❤️</h1>
-    <button id="yesBtn">Yes</button>
-    <button id="noBtn">No</button>
+
+    <div class="button-row">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
     <div id="message"></div>
 </div>
 
@@ -119,12 +125,16 @@ const yesBtn = document.getElementById("yesBtn");
 const message = document.getElementById("message");
 
 function moveNoButton() {
+
+    // Change to absolute only after first click
+    noBtn.style.position = "fixed";
+
     const padding = 10;
     const maxX = window.innerWidth - noBtn.offsetWidth - padding;
     const maxY = window.innerHeight - noBtn.offsetHeight - padding;
 
-    const x = Math.max(padding, Math.random() * maxX);
-    const y = Math.max(padding, Math.random() * maxY);
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
 
     noBtn.style.left = x + "px";
     noBtn.style.top = y + "px";
